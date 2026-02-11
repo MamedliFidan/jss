@@ -1,20 +1,23 @@
-let photos = document.querySelectorAll(".photo");
-let activeImg = null;
+let buttons = document.querySelectorAll(".second div");
+let cards = document.querySelectorAll(".container > div");
 
-photos.forEach(photo => {
-  let img = photo.querySelector("img");
-  img.style.width = "200px";
-  img.style.height = "200px";
+buttons.forEach(btn => {
+  btn.addEventListener("click", () => {
 
-  photo.addEventListener("click", () => {
-      if (activeImg) {
-        activeImg.style.width = "100%";
-        activeImg.style.height = "100%";
-    }
-    img.style.width = "300px";
-      img.style.height = "300px";
+    buttons.forEach(b => b.style.color = "white");
+    btn.style.color = "greenyellow";
 
-    activeImg = img;
-    
+    let category = btn.textContent.toUpperCase();
+
+    cards.forEach(card => {
+      let cardCategory = card.querySelector(".headings_notmain").textContent;
+
+      if (category === "ALL" || cardCategory === category) {
+        card.style.display = "block";
+      } else {
+        card.style.display = "none";
+      }
+    });
+
   });
 });
